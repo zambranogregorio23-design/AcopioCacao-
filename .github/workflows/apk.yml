@@ -1,0 +1,16 @@
+name: Construir APK
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o *.zip
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: bash setup.sh
+        working-directory: acopio-cacao-apk
+      - uses: actions/upload-artifact@v4
+        with: { name: acopio-cacao-apk, path: acopio-cacao-apk/android/app/build/outputs/apk/debug/app-debug.apk }
